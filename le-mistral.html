@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Mistral — Resto-Bar</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-deep: #2d4a2d;
+    --green-mid: #3e6b3e;
+    --green-light: #a8c5a0;
+    --green-pale: #e8f0e6;
+    --grey-dark: #3a3a3a;
+    --grey-mid: #6b6b6b;
+    --grey-light: #d4d4d4;
+    --white: #fafaf8;
+    --off-white: #f2f2ee;
+    --accent: #5a7c5a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--white);
+    color: var(--grey-dark);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(250, 250, 248, 0.97);
+    border-bottom: 1px solid var(--grey-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 60px;
+    height: 70px;
+    backdrop-filter: blur(6px);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--green-deep);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--grey-mid);
+    text-decoration: none;
+    transition: color 0.2s;
+    font-weight: 700;
+  }
+
+  .nav-links a:hover { color: var(--green-deep); }
+
+  .nav-cta {
+    background: var(--green-deep);
+    color: var(--white) !important;
+    padding: 10px 22px !important;
+    border-radius: 2px;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--green-mid) !important; color: var(--white) !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--green-deep);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 80%, rgba(90,124,90,0.35) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(168,197,160,0.2) 0%, transparent 50%),
+      var(--green-deep);
+  }
+
+  /* Decorative foliage shapes */
+  .hero-foliage {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .hero-foliage svg {
+    position: absolute;
+    opacity: 0.12;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: var(--white);
+    padding: 0 20px;
+    animation: fadeUp 1.2s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--green-light);
+    margin-bottom: 20px;
+    font-weight: 700;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 8vw, 100px);
+    line-height: 1.05;
+    margin-bottom: 24px;
+    letter-spacing: -1px;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--green-light);
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: rgba(250,250,248,0.7);
+    letter-spacing: 1px;
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--white);
+    color: var(--green-deep);
+    padding: 14px 36px;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: background 0.2s, color 0.2s;
+    border: none;
+    cursor: pointer;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--green-light); color: var(--green-deep); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    padding: 14px 36px;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 2px;
+    border: 1.5px solid rgba(250,250,248,0.4);
+    transition: border-color 0.2s, background 0.2s;
+    display: inline-block;
+  }
+
+  .btn-outline:hover { border-color: var(--white); background: rgba(250,250,248,0.08); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: rgba(250,250,248,0.5);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.5; transform: translateX(-50%) translateY(0); }
+    50% { opacity: 1; transform: translateX(-50%) translateY(4px); }
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: rgba(250,250,248,0.3);
+  }
+
+  /* ─── SECTION COMMONS ─── */
+  section { padding: 100px 0; }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    margin-bottom: 14px;
+    font-weight: 700;
+  }
+
+  .section-title {
+    font-size: clamp(32px, 4vw, 50px);
+    color: var(--green-deep);
+    margin-bottom: 16px;
+    line-height: 1.15;
+  }
+
+  .section-sub {
+    font-size: 16px;
+    color: var(--grey-mid);
+    max-width: 520px;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .divider {
+    width: 48px;
+    height: 2px;
+    background: var(--green-light);
+    margin: 24px 0;
+  }
+
+  /* ─── MENU ─── */
+  #menu { background: var(--off-white); }
+
+  .menu-tabs {
+    display: flex;
+    gap: 0;
+    margin: 48px 0 40px;
+    border-bottom: 1.5px solid var(--grey-light);
+  }
+
+  .menu-tab {
+    padding: 12px 28px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    cursor: pointer;
+    border-bottom: 2.5px solid transparent;
+    margin-bottom: -1.5px;
+    color: var(--grey-mid);
+    transition: color 0.2s, border-color 0.2s;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-family: 'Lato', sans-serif;
+  }
+
+  .menu-tab.active {
+    color: var(--green-deep);
+    border-bottom-color: var(--green-deep);
+  }
+
+  .menu-tab:hover { color: var(--green-deep); }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .menu-panel { display: none; }
+  .menu-panel.active { display: block; }
+
+  .menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--grey-light);
+    gap: 20px;
+  }
+
+  .menu-item:last-child { border-bottom: none; }
+
+  .menu-item-left { flex: 1; }
+
+  .menu-item-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    color: var(--green-deep);
+    margin-bottom: 4px;
+  }
+
+  .menu-item-desc {
+    font-size: 13px;
+    color: var(--grey-mid);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  .menu-item-price {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--green-mid);
+    white-space: nowrap;
+    padding-top: 2px;
+  }
+
+  .menu-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 60px;
+  }
+
+  /* ─── RESERVATIONS ─── */
+  #reservations {
+    background: var(--green-deep);
+    color: var(--white);
+  }
+
+  #reservations .section-title { color: var(--white); }
+  #reservations .section-sub { color: rgba(250,250,248,0.65); }
+  #reservations .section-label { color: var(--green-light); }
+
+  .reservation-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    align-items: start;
+    margin-top: 60px;
+  }
+
+  .res-info { display: flex; flex-direction: column; gap: 28px; }
+
+  .res-info-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .res-icon {
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(168,197,160,0.4);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .res-icon svg { width: 16px; height: 16px; stroke: var(--green-light); fill: none; }
+
+  .res-info-title {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--green-light);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .res-info-text {
+    font-size: 14px;
+    color: rgba(250,250,248,0.75);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  .res-form {
+    background: var(--white);
+    padding: 44px;
+    border-radius: 4px;
+  }
+
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--green-deep);
+    margin-bottom: 28px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+
+  .form-group label {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--grey-mid);
+    font-weight: 700;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 12px 14px;
+    border: 1.5px solid var(--grey-light);
+    border-radius: 2px;
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+    color: var(--grey-dark);
+    background: var(--white);
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--green-mid);
+  }
+
+  .form-group textarea { resize: vertical; min-height: 90px; }
+
+  .btn-form {
+    width: 100%;
+    padding: 15px;
+    background: var(--green-deep);
+    color: var(--white);
+    border: none;
+    border-radius: 2px;
+    font-family: 'Lato', sans-serif;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 6px;
+  }
+
+  .btn-form:hover { background: var(--green-mid); }
+
+  /* ─── EVENTS ─── */
+  #events { background: var(--white); }
+
+  .events-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 52px;
+  }
+
+  .event-card {
+    border: 1px solid var(--grey-light);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: pointer;
+  }
+
+  .event-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(45,74,45,0.1);
+  }
+
+  .event-date-bar {
+    background: var(--green-deep);
+    color: var(--white);
+    padding: 16px 24px;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .event-day {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    line-height: 1;
+  }
+
+  .event-month {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--green-light);
+    font-weight: 700;
+  }
+
+  .event-body { padding: 24px; }
+
+  .event-tag {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .event-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--green-deep);
+    margin-bottom: 10px;
+  }
+
+  .event-desc {
+    font-size: 13px;
+    color: var(--grey-mid);
+    font-weight: 300;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .event-time {
+    font-size: 12px;
+    color: var(--grey-mid);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .event-time::before {
+    content: '';
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%236b6b6b' stroke-width='1.5' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath stroke-linecap='round' d='M12 7v5l3 3'/%3E%3C/svg%3E");
+    background-size: contain;
+  }
+
+  /* ─── CONTACT ─── */
+  #contact { background: var(--off-white); }
+
+  .contact-wrap {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 80px;
+    margin-top: 60px;
+    align-items: start;
+  }
+
+  .map-placeholder {
+    background: var(--green-pale);
+    border: 1px solid var(--grey-light);
+    border-radius: 4px;
+    height: 360px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .map-placeholder svg {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    opacity: 0.6;
+  }
+
+  .map-pin {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+  }
+
+  .map-pin-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--green-deep);
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    margin: 0 auto 16px;
+  }
+
+  .map-pin-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--green-deep);
+  }
+
+  .map-pin-sub {
+    font-size: 12px;
+    color: var(--grey-mid);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-top: 4px;
+  }
+
+  .contact-details { display: flex; flex-direction: column; gap: 36px; }
+
+  .contact-block { }
+
+  .contact-block-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .contact-block-text {
+    font-size: 15px;
+    color: var(--grey-dark);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .hours-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 24px;
+    font-size: 14px;
+    color: var(--grey-mid);
+    font-weight: 300;
+  }
+
+  .hours-day { font-weight: 700; color: var(--grey-dark); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--grey-dark);
+    color: rgba(250,250,248,0.55);
+    padding: 44px 40px;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--white);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .footer-tagline {
+    font-size: 13px;
+    margin-bottom: 28px;
+    letter-spacing: 1px;
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    margin-bottom: 32px;
+    list-style: none;
+    flex-wrap: wrap;
+  }
+
+  .footer-links a {
+    color: rgba(250,250,248,0.55);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 700;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--white); }
+
+  .footer-copy {
+    font-size: 12px;
+    border-top: 1px solid rgba(250,250,248,0.1);
+    padding-top: 24px;
+  }
+
+  /* ─── TOAST ─── */
+  .toast {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--green-deep);
+    color: var(--white);
+    padding: 14px 28px;
+    border-radius: 2px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    font-weight: 700;
+    transition: transform 0.4s ease;
+    z-index: 999;
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .menu-columns, .reservation-wrap, .contact-wrap { grid-template-columns: 1fr; gap: 40px; }
+    .events-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .container { padding: 0 24px; }
+    section { padding: 70px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">Le Mistral</a>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#events">Événements</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#reservations" class="nav-cta">Réservation</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-foliage">
+    <svg style="top:-60px;right:-40px;width:420px;height:420px;" viewBox="0 0 420 420" fill="white">
+      <ellipse cx="210" cy="140" rx="80" ry="150" transform="rotate(-20 210 210)"/>
+      <ellipse cx="300" cy="180" rx="60" ry="120" transform="rotate(15 300 180)"/>
+      <ellipse cx="150" cy="200" rx="50" ry="110" transform="rotate(-35 150 200)"/>
+    </svg>
+    <svg style="bottom:-80px;left:-60px;width:380px;height:380px;" viewBox="0 0 380 380" fill="white">
+      <ellipse cx="190" cy="250" rx="70" ry="130" transform="rotate(20 190 190)"/>
+      <ellipse cx="100" cy="220" rx="50" ry="100" transform="rotate(-10 100 220)"/>
+      <ellipse cx="270" cy="240" rx="55" ry="110" transform="rotate(30 270 240)"/>
+    </svg>
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Resto-Bar · Cuisine & Cocktails</p>
+    <h1 class="hero-title">Le<br><em>Mistral</em></h1>
+    <p class="hero-sub">Une table chaleureuse. Des saveurs sincères.</p>
+    <div class="hero-btns">
+      <a href="#reservations" class="btn-primary">Réserver une table</a>
+      <a href="#menu" class="btn-outline">Voir le menu</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="container">
+    <p class="section-label">Ce que nous servons</p>
+    <h2 class="section-title">Notre Menu</h2>
+    <div class="divider"></div>
+    <p class="section-sub">Des plats cuisinés avec passion, des cocktails préparés avec soin. Chaque assiette raconte une histoire.</p>
+
+    <div class="menu-tabs">
+      <button class="menu-tab active" onclick="switchTab('starters')">Entrées</button>
+      <button class="menu-tab" onclick="switchTab('mains')">Plats</button>
+      <button class="menu-tab" onclick="switchTab('drinks')">Boissons</button>
+      <button class="menu-tab" onclick="switchTab('desserts')">Desserts</button>
+    </div>
+
+    <!-- ENTRÉES -->
+    <div class="menu-panel active" id="panel-starters">
+      <div class="menu-columns">
+        <div>
+          <div class="menu-item">
+            <div class="menu-item-left">
+              <div class="menu-item-name">Planche de charcuteries</div>
+              <div class="menu-item-desc">Sélection de charcuteries artisanales, cornichons &amp; moutarde</div>
+            </div>
+            <div class="menu-item-price">3 800 RWF</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-left">
+              <div class="menu-item-name">Soupe à l'oignon</div>
+              <div class="menu-item-desc">Oignons caramélisés, bouillon maison, croûton gratiné</div>
+            </div>
+            <div class="menu-item-price">2 500 RWF</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-left">
+              <div class="menu-item-name">Bruschetta Mistral</div>
+              <div class="menu-item-desc">Tomates fraîches, basilic, huile d'olive &amp; ail confit</div>
+            </div>
+            <div class="menu-item-price">2 200 RWF</div>
+          </div>
+        </div>
+        <div>
+          <div class="menu-item">
+            <div class="menu-item-left">
+              <div class="menu-item-name">Carpaccio de bœuf</div>
+              <div class="menu-item-desc">Bœuf tranché fin, roquette, parmesan, câpres</div>
+            </div>
+            <div class="menu-item-price">4 200 RWF</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-left">
+              <div class="menu-item-name">Salade verte du marché</div>
+              <div class="menu-item-desc">Légumes de saison, vinaigrette à l'estragon</div>
+            </div>
+            <div class="menu-item-price">2 000 RWF</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-left">
+              <div class="menu-item-name">Mezze du Mistral</div>
+              <div class="menu-item-desc">Houmous, taboulé, pain pita chaud &amp; olives</div>
+            </div>
+            <div class="menu-item-price">3 200 RWF</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLATS -->
+    <div class="menu-panel" id="panel-mains">
+      <div class="menu-columns">
+        <div>
+          <div class="menu-item">
+            <div class="menu-item-left">
+              <div class="menu-item-name">Steak frites maison</div>
+              <div class="menu-item-desc">Entrecôte grillée, frites dorées, beurre maître d'hôtel</div>
+            </div>
+            <div class="menu-item-price">9 500 RWF</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-left">
+              <div class="menu-item-name">Poulet rôti aux herbes</div>
+              <div class="menu-item-desc">Demi-poulet, thym, romarin, légumes du moment</div>
+            </div>
+            <div class="menu-item-price">7 800 RWF</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-left">
+              <div class="menu-item-name">Penne à la bolognaise</div>
+              <div class="menu-item-desc">Sauce tomate mijotée, bœuf haché, parmesan râpé</div>
+            </div>
+            <div class="menu-item-price">6 500 RWF</div>
+          </div>
+        </div>
+        <div>
+          <div class="menu-item">
+            <div class="menu-item-left">
+              <div class="menu-item-name">Filet de tilapia grillé</div>
+              <div class="menu-item-desc">Citron, câpres, purée de patate douce</div>
+            </div>
+            <div class="menu-item-price">8 200 RWF</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-left">
+              <div class="menu-item-name">Burger Le Mistral</div>
+              <div class="menu-item-desc">Steak haché maison, cheddar, sauce secrète, frites</div>
+            </div>
+            <div class="menu-item-price">7 200 RWF</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-left">
+              <div class="menu-item-name">Risotto aux champignons</div>
+              <div class="menu-item-desc">Champignons forestiers, crème, parmesan, truffe noire</div>
+            </div>
+            <div class="menu-item-price">7 500 RWF</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOISSONS -->
+    <div class="menu-panel" id="panel-drinks">
+      <div class="menu-columns">
+        <div>
+          <div class="menu-item">
+            <div class="menu-item-left">
+              <div class="menu-item-name">Mistral Mule</div>
+              <div class="menu-item-desc">Vodka, gingembre, citron vert, eau gazeuse</div>
+            </div>
+            <div class="menu-item-price">4 500 RWF</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-left">
+              <div class="menu-item-name">Green Garden</div>
+              <div class="menu-item-desc">Gin, concombre, basilic, eau tonique, citron</div>
+            </div>
+            <div class="menu-item-price">4 800 RWF</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-left">
+              <div class="menu-item-name">Negroni classique</div>
+              <div class="menu-item-desc">Gin, Campari, vermouth rouge, zeste d'orange</div>
+            </div>
+            <div class="menu-item-price">5 200 RWF</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-left">
+              <div class="menu-item-name">Sélection de vins</div>
+              <div class="menu-item-desc">Verre de vin rouge, blanc ou rosé — demandez notre carte</div>
+            </div>
+            <div class="menu-item-price">3 500 RWF</div>
+          </div>
+        </div>
+        <div>
+          <div class="menu-item">
+            <div class="menu-item-left">
+              <div class="menu-item-name">Mocktail Hibiscus</div>
+              <div class="menu-item-desc">Fleur d'hibiscus, citron, sirop d'agave, menthe</div>
+            </div>
+            <div class="menu-item-price">2 800 RWF</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-left">
+              <div class="menu-item-name">Café &amp; thé</div>
+              <div class="menu-item-desc">Expresso, cappuccino, latte, thé du Rwanda</div>
+            </div>
+            <div class="menu-item-price">1 500 RWF</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-left">
+              <div class="menu-item-name">Bières artisanales</div>
+              <div class="menu-item-desc">Sélection locale et internationale, en bouteille ou pression</div>
+            </div>
+            <div class="menu-item-price">3 000 RWF</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-left">
+              <div class="menu-item-name">Jus frais du jour</div>
+              <div class="menu-item-desc">Fruits de saison pressés à la commande</div>
+            </div>
+            <div class="menu-item-price">2 000 RWF</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DESSERTS -->
+    <div class="menu-panel" id="panel-desserts">
+      <div class="menu-columns">
+        <div>
+          <div class="menu-item">
+            <div class="menu-item-left">
+              <div class="menu-item-name">Crème brûlée à la vanille</div>
+              <div class="menu-item-desc">Crème onctueuse, croûte caramel, gousse de vanille</div>
+            </div>
+            <div class="menu-item-price">3 500 RWF</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-left">
+              <div class="menu-item-name">Fondant au chocolat</div>
+              <div class="menu-item-desc">Cœur coulant, boule de glace vanille maison</div>
+            </div>
+            <div class="menu-item-price">3 800 RWF</div>
+          </div>
+        </div>
+        <div>
+          <div class="menu-item">
+            <div class="menu-item-left">
+              <div class="menu-item-name">Tarte aux fruits frais</div>
+              <div class="menu-item-desc">Fruits de saison, crème pâtissière, pâte sablée</div>
+            </div>
+            <div class="menu-item-price">3 200 RWF</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-left">
+              <div class="menu-item-name">Tiramisu maison</div>
+              <div class="menu-item-desc">Mascarpone, biscuits café, cacao en poudre</div>
+            </div>
+            <div class="menu-item-price">3 500 RWF</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATIONS -->
+<section id="reservations">
+  <div class="container">
+    <p class="section-label">Venez nous voir</p>
+    <h2 class="section-title">Réservez votre table</h2>
+    <div class="divider" style="background:rgba(168,197,160,0.5)"></div>
+    <p class="section-sub">Réservez dès maintenant et profitez d'une soirée inoubliable au cœur du Mistral.</p>
+
+    <div class="reservation-wrap">
+      <div class="res-info">
+        <div class="res-info-item">
+          <div class="res-icon">
+            <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M12 21c-4.5-4.5-7-8-7-11a7 7 0 1114 0c0 3-2.5 6.5-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          </div>
+          <div>
+            <div class="res-info-title">Adresse</div>
+            <div class="res-info-text">KG 7 Ave, Kiyovu<br>Kigali, Rwanda</div>
+          </div>
+        </div>
+        <div class="res-info-item">
+          <div class="res-icon">
+            <svg viewBox="0 0 24 24" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 3"/></svg>
+          </div>
+          <div>
+            <div class="res-info-title">Horaires</div>
+            <div class="res-info-text">Lundi–Vendredi : 11h – 23h<br>Samedi–Dimanche : 10h – 00h</div>
+          </div>
+        </div>
+        <div class="res-info-item">
+          <div class="res-icon">
+            <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013 6.18 2 2 0 015 4h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L9.09 11.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 18.92z"/></svg>
+          </div>
+          <div>
+            <div class="res-info-title">Téléphone</div>
+            <div class="res-info-text">+250 788 000 000</div>
+          </div>
+        </div>
+        <div class="res-info-item">
+          <div class="res-icon">
+            <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <div class="res-info-title">Email</div>
+            <div class="res-info-text">contact@lemistral.rw</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="res-form">
+        <div class="form-title">Faire une réservation</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Prénom</label>
+            <input type="text" placeholder="Jean">
+          </div>
+          <div class="form-group">
+            <label>Nom</label>
+            <input type="text" placeholder="Dupont">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date">
+          </div>
+          <div class="form-group">
+            <label>Heure</label>
+            <select>
+              <option value="">Choisir...</option>
+              <option>11:00</option><option>12:00</option><option>13:00</option>
+              <option>14:00</option><option>18:00</option><option>19:00</option>
+              <option>20:00</option><option>21:00</option><option>22:00</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nombre de personnes</label>
+            <select>
+              <option>1 personne</option><option>2 personnes</option>
+              <option>3 personnes</option><option>4 personnes</option>
+              <option>5 personnes</option><option>6+ personnes</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Téléphone</label>
+            <input type="tel" placeholder="+250 7XX XXX XXX">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Message (optionnel)</label>
+          <textarea placeholder="Allergies, occasion spéciale, préférences…"></textarea>
+        </div>
+        <button class="btn-form" onclick="handleReservation()">Confirmer la réservation</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events">
+  <div class="container">
+    <p class="section-label">Agenda</p>
+    <h2 class="section-title">Événements &amp; Soirées</h2>
+    <div class="divider"></div>
+    <p class="section-sub">Chaque semaine, Le Mistral s'anime. Live music, soirées à thème, dégustations — il y a toujours une raison de venir.</p>
+
+    <div class="events-grid">
+      <div class="event-card">
+        <div class="event-date-bar">
+          <span class="event-day">04</span>
+          <span class="event-month">Avr</span>
+        </div>
+        <div class="event-body">
+          <div class="event-tag">Live Music</div>
+          <div class="event-name">Jazz &amp; Soul Night</div>
+          <div class="event-desc">Plongez dans une soirée envoûtante avec notre quartet de jazz maison. Ambiance feutrée, cocktails et mélodies.</div>
+          <div class="event-time">20:00 – 23:00</div>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-date-bar">
+          <span class="event-day">10</span>
+          <span class="event-month">Avr</span>
+        </div>
+        <div class="event-body">
+          <div class="event-tag">Dégustation</div>
+          <div class="event-name">Wine &amp; Cheese Evening</div>
+          <div class="event-desc">Une sélection de vins naturels accompagnés d'un plateau de fromages affinés. Animé par notre sommelier.</div>
+          <div class="event-time">19:00 – 21:30</div>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-date-bar">
+          <span class="event-day">18</span>
+          <span class="event-month">Avr</span>
+        </div>
+        <div class="event-body">
+          <div class="event-tag">Cocktail Workshop</div>
+          <div class="event-name">Masterclass Mixologie</div>
+          <div class="event-desc">Apprenez à créer 3 cocktails signature avec notre barman. Tablier fourni, ambiance garantie.</div>
+          <div class="event-time">17:00 – 19:00</div>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-date-bar">
+          <span class="event-day">25</span>
+          <span class="event-month">Avr</span>
+        </div>
+        <div class="event-body">
+          <div class="event-tag">Soirée Thème</div>
+          <div class="event-name">Nuit Africaine</div>
+          <div class="event-desc">Musique afrobeat live, plats spéciaux inspirés du continent, tenues colorées encouragées.</div>
+          <div class="event-time">19:30 – 00:00</div>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-date-bar">
+          <span class="event-day">02</span>
+          <span class="event-month">Mai</span>
+        </div>
+        <div class="event-body">
+          <div class="event-tag">Brunch</div>
+          <div class="event-name">Brunch du Dimanche</div>
+          <div class="event-desc">Notre brunch dominical revient avec un buffet maison, œufs à la carte et musique acoustique.</div>
+          <div class="event-time">10:00 – 14:00</div>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-date-bar">
+          <span class="event-day">09</span>
+          <span class="event-month">Mai</span>
+        </div>
+        <div class="event-body">
+          <div class="event-tag">Stand-up</div>
+          <div class="event-name">Comedy Night</div>
+          <div class="event-desc">Rires garantis avec la scène ouverte du Mistral. Comics locaux et invités surprises.</div>
+          <div class="event-time">20:00 – 22:30</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="section-label">Nous trouver</p>
+    <h2 class="section-title">Contact &amp; Localisation</h2>
+    <div class="divider"></div>
+
+    <div class="contact-wrap">
+      <div class="map-placeholder">
+        <!-- Decorative map pattern -->
+        <svg viewBox="0 0 500 360" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <line x1="0" y1="120" x2="500" y2="120" stroke="#a8c5a0" stroke-width="1.5"/>
+          <line x1="0" y1="200" x2="500" y2="200" stroke="#a8c5a0" stroke-width="1.5"/>
+          <line x1="0" y1="280" x2="500" y2="280" stroke="#a8c5a0" stroke-width="1.5"/>
+          <line x1="100" y1="0" x2="100" y2="360" stroke="#a8c5a0" stroke-width="1.5"/>
+          <line x1="220" y1="0" x2="220" y2="360" stroke="#a8c5a0" stroke-width="1.5"/>
+          <line x1="340" y1="0" x2="340" y2="360" stroke="#a8c5a0" stroke-width="1.5"/>
+          <line x1="460" y1="0" x2="460" y2="360" stroke="#a8c5a0" stroke-width="1.5"/>
+          <path d="M80 180 Q150 140 220 160 Q300 180 380 150" stroke="#2d4a2d" stroke-width="3" stroke-linecap="round"/>
+          <path d="M180 80 Q200 160 210 200 Q215 240 200 300" stroke="#2d4a2d" stroke-width="3" stroke-linecap="round"/>
+          <path d="M320 60 Q330 120 340 180 Q345 220 330 300" stroke="#2d4a2d" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 4"/>
+          <rect x="140" y="100" width="60" height="40" rx="4" fill="#c8dbc4"/>
+          <rect x="280" y="210" width="80" height="50" rx="4" fill="#c8dbc4"/>
+          <rect x="60" y="220" width="50" height="35" rx="4" fill="#d4e4d0"/>
+          <rect x="370" y="120" width="70" height="45" rx="4" fill="#d4e4d0"/>
+          <circle cx="240" cy="180" r="16" fill="#2d4a2d"/>
+          <line x1="240" y1="196" x2="240" y2="220" stroke="#2d4a2d" stroke-width="2"/>
+        </svg>
+        <div class="map-pin">
+          <div class="map-pin-label">Le Mistral</div>
+          <div class="map-pin-sub">KG 7 Ave, kicukiro · Kigali</div>
+        </div>
+      </div>
+
+      <div class="contact-details">
+        <div class="contact-block">
+          <div class="contact-block-label">Adresse</div>
+          <div class="contact-block-text">KG 7 Ave, Kicukiro<br>Kigali, Rwanda</div>
+        </div>
+        <div class="contact-block">
+          <div class="contact-block-label">Téléphone &amp; Email</div>
+          <div class="contact-block-text">
+            +250 790603652<br>
+            contact@lemistral.rw
+          </div>
+        </div>
+        <div class="contact-block">
+          <div class="contact-block-label">Horaires d'ouverture</div>
+          <div class="hours-grid">
+            <span class="hours-day">Lun – Ven</span><span>10h00 – 00h00</span>
+            <span class="hours-day">Samedi</span><span>09h00 – 2h00</span>
+            <span class="hours-day">Dimanche</span><span>09h00 – 00h00</span>
+          </div>
+        </div>
+        <div class="contact-block">
+          <div class="contact-block-label">Réseaux sociaux</div>
+          <div class="contact-block-text">
+            @lemistral.kigali<br>
+            Instagram · Facebook · WhatsApp
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Le Mistral</div>
+  <div class="footer-tagline">Resto-Bar · Kigali, Rwanda</div>
+  <ul class="footer-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reservations">Réservation</a></li>
+    <li><a href="#events">Événements</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="footer-copy">
+    © 2026 Le Mistral. Tous droits réservés.
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">Réservation envoyée ! Nous vous contacterons sous 24h. 🌿</div>
+
+<script>
+  function switchTab(tab) {
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+    event.target.classList.add('active');
+    document.getElementById('panel-' + tab).classList.add('active');
+  }
+
+  function handleReservation() {
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4000);
+  }
+
+  // Scroll-based nav highlight
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 60) {
+      nav.style.boxShadow = '0 2px 20px rgba(0,0,0,0.06)';
+    } else {
+      nav.style.boxShadow = 'none';
+    }
+  });
+</script>
+</body>
+</html>
